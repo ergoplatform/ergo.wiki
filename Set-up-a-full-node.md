@@ -36,8 +36,13 @@ After the node starts up, following the below steps.
 
 ## Compute the hash of your secret
 
-Go to http://127.0.0.1:9053/swagger#/utils/hashBlake2b and compute hash of your secret. In our example, the secret is `hello` whose hash corresponds to `324dcf027dd4a30a932c441f365a25e86b173defa4b8e58948253471b81b72cf`. **IMPORTANT** You must set a different and strong secret. See the image below
+Go to http://127.0.0.1:9053/swagger#/utils/hashBlake2b and compute hash of your secret. See the image below
 ![Compute Hash of secret](https://user-images.githubusercontent.com/23208922/69916676-ed233400-1483-11ea-8582-f61c38478d31.png)
+
+In our example, the secret is `hello` whose hash corresponds to `324dcf027dd4a30a932c441f365a25e86b173defa4b8e58948253471b81b72cf`. 
+
+**IMPORTANT** You must set a different and strong secret. 
+
 ![response](https://user-images.githubusercontent.com/23208922/69916509-c3690d80-1481-11ea-869f-630cd59cc525.png)
 
 ## Update config file with API key hash

@@ -34,6 +34,7 @@ An article on address schemas is on [Ergo Platform Blog](https://ergoplatform.or
 - Basic cryptography library: https://github.com/input-output-hk/scrypto
 
 **JS:**
+- Typescrypt library with support of tokens and complex transactions: https://github.com/coinbarn/ergo-ts
 - Basic transaction operations: https://github.com/ergoplatform/ergo-js
 
 ## Test vectors:

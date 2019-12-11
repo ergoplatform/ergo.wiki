@@ -116,6 +116,6 @@ Navigate to the top of the page and click the "Authorize" button. Enter your sec
 After the password is entered and you have clicked "Authorize", you will be shown the popup below:
 ![Logged in](https://user-images.githubusercontent.com/23208922/69916787-4a6bb500-1485-11ea-90c8-39b274d0f36d.png)
 
-Now navigate to [http://127.0.0.1:9053/swagger#/wallet/walletAddresses](http://127.0.0.1:9053/swagger#/wallet/walletAddresses) and click on "Try it out". You should see the same list of addresses as you saw earlier from the panel. 
+Now navigate to [http://127.0.0.1:9053/swagger#/wallet/walletAddresses](http://127.0.0.1:9053/swagger#/wallet/walletAddresses) **in the same tab where you entered the password** and click on "Try it out". You should see the same list of addresses as you saw earlier from the panel. 
 
 ![Get addresses](https://user-images.githubusercontent.com/23208922/69916855-f9a88c00-1485-11ea-8705-887ccffe6471.png)

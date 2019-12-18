@@ -13,7 +13,7 @@ There are a number of different key formats as follows:
 
 For mining and the remaining tutorial, we only need to know the first one. All a miner needs to ensure is that the `pubKeyHex` parameter is set correctly in the node config and the mnemonic generated from the miner is saved.
 
-## Checking balance
+## Reset Wallet and Node
 
 If you believe that you have mined coins but are not able to see them on the node's wallet, then you may need to reinitialise the wallet and resync the blockchain. Note that setting `pubKeyHex` in the node's config does not initialise the wallet. Thus, the node does not (yet) process transactions mined by `pubKeyHex` even though this is the key it uses for generating the block candidate. If you initialised the wallet with the correct mnemonic after some time, then its possible that you may not see all the rewards because the wallet will not know about relevant transactions before it was initialised. The following can be performed on any computer, not necessarily the one where miner is running. 
 
@@ -31,13 +31,28 @@ After the wallet has been successfully restored from the mnemonic sentence, you 
 
 ![successfully restored confirmation](https://user-images.githubusercontent.com/23208922/71127600-673c1280-2211-11ea-95eb-7c775c59180d.png)
 
-Let the node sync with the network. Once the node is synced, which could take several hours, you will be able to see the balance. While the node is syncing, the panel will show "Active synchronization" (see the image below)
+## Ensure that node is synced
+
+Let the node sync with the network. Once the node is synced, which could take several hours, you will be able to see the balance. While the node is syncing, initially the panel will only show "Active synchronization" (see the image below), while the headers are being downloaded.
 
 ![active synchronization](https://user-images.githubusercontent.com/23208922/71128146-94d58b80-2212-11ea-9010-5b61a91e8549.png)
+
+After that the node will start downloading blocks, which is when any mining rewards will start getting available to the wallet. You will know this when the **height** starts being shown the panel.
+
+![blocks downloading](https://user-images.githubusercontent.com/23208922/71129028-90aa6d80-2214-11ea-8ff9-f1c762a41f3e.png)
+Go to any public block explorer and find the current height. Then when the height in panel matches with the explorer's height, the node is synced.
+
+## Check wallet balance
 
 Once the node is synced, use the wallet API in the panel to see your balance, as shown below. If you have mined something, the balance should be non-zero.
 
 ![check balance](https://user-images.githubusercontent.com/23208922/71127598-66a37c00-2211-11ea-9d53-f6d7738d1726.png)
+
+## Sending the funds elsewhere
+
+If there is a non-zero balance, you can send Ergs to any other address using the panel as shown below:
+
+![send ergs](https://user-images.githubusercontent.com/23208922/71129066-a28c1080-2214-11ea-9806-7d768059980a.png)
 
 
 

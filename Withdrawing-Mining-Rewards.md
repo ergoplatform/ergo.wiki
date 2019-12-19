@@ -33,14 +33,13 @@ After the wallet has been successfully restored from the mnemonic sentence, you 
 
 ## Ensure that node is synced
 
-Let the node sync with the network. Once the node is synced, which could take several hours, you will be able to see the balance. While the node is syncing, initially the panel will only show "Active synchronization" (see the image below), while the headers are being downloaded.
+Let the node sync with the network. Once the node is synced, which could take several hours, you will be able to see the balance. While the node is syncing, the panel will show "Active synchronization" (see the image below).
 
 ![active synchronization](https://user-images.githubusercontent.com/23208922/71128146-94d58b80-2212-11ea-9010-5b61a91e8549.png)
 
-After that the node will start downloading blocks, which is when any mining rewards will start getting available to the wallet. You will know this when the **height** starts being shown the panel.
+After the node is fully synced, the text will change to "Node is synced", as show below.
 
-![blocks downloading](https://user-images.githubusercontent.com/23208922/71129028-90aa6d80-2214-11ea-8ff9-f1c762a41f3e.png)
-Go to any public block explorer and find the current height. Then when the height in panel matches with the explorer's height, the node is synced.
+![synced](https://user-images.githubusercontent.com/23208922/71143303-12fc5700-2240-11ea-9ba0-d83db8686df3.png)
 
 ## Check wallet balance
 

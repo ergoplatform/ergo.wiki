@@ -10,12 +10,15 @@ There are a few important aspects of node usage that your wallet and money's saf
 * Access to the Ergo REST API must be restricted to known hosts. In particular, the API must not be accessible from the Internet.
 
 ## Prerequisites
-To run an Ergo node you need JRE version >= 8 to be installed. One way to install it is to use [Oracle implementation of Java](https://www.oracle.com/technetwork/java/javase/downloads/index.html).
+To run an Ergo node you need a **JDK/JRE version >= 9** installed on your system. We recommend either version 9 or 11. One way to do this is to install [Oracle Java SE](https://www.oracle.com/technetwork/java/javase/overview/index.html).
+
+**Note that Oracle JDK/JRE <= 8 is no longer supported**. 
 
 The next step is to download the latest [Ergo client release](https://github.com/ergoplatform/ergo/releases/) jar file and create a node configuration file.
 
-Note that instead of downloading the jar, you can clone the repository and create the jar yourself using [SBT](https://www.scala-sbt.org/) by issuing the `sbt assembly` command.
+Note that instead of downloading the precompiled Ergo jar, you can clone the repository and compile the jar from the source using [SBT](https://www.scala-sbt.org/) by issuing the `sbt assembly` command.
 
+Create a dedicated folder (such as `~/ergo`) for running the node.
 Denote by **ergo_folder** the folder where the jar is kept. 
  
 ## Running the node for the first time

@@ -12,7 +12,9 @@ In order to mine, you need the following setup:
 2. A computer with a GPU that is recognized by your OS.
 3. Ergo mining software for your operating system. Ergo supports both AMD and NVidia GPUs. 
 
-Ergo mining requires a configured and synchronized Ergo node and at least one GPU for mining. You may use multiple GPUs if you wish (to multiply your hashing power) but you only need one Ergo node.
+Ergo mining requires a configured and synchronized Ergo node and at least one GPU for mining. You may use multiple GPUs if you wish (to multiply your hashing power) but you only need one Ergo node. 
+
+**Note that Ergo no longer works in Java 8 due to its lack of [strong cryptography](http://mail.openjdk.java.net/pipermail/security-dev/2016-October/014942.html). You must use Java >= 9** 
 
 The links for setting up the mining software are:
 * [Nvidia Miner](https://github.com/ergoplatform/cuda-miner)
@@ -26,11 +28,11 @@ Follow the steps of setting up a node as described in [the tutorial](https://git
 
 Edit the config file of the node and add the following line.
 
-```ergo.node.useExternalMiner = true```
+```ergo.node.mining = true```
 
 Ensure that the wallet is initialized and you are in possession of the correct mnemonic sentence.
 
-Finally ensure that the node is synced as described [here](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#check-if-the-node-is-synced).
+Finally, ensure that the node is synced as described [here](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#check-if-the-node-is-synced).
 
 ## Configure and run the miner
 

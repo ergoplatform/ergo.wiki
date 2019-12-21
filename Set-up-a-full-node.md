@@ -123,9 +123,9 @@ While the node is syncing, the panel will show "Active synchronization" (see the
 
 ![active synchronization](https://user-images.githubusercontent.com/23208922/71128146-94d58b80-2212-11ea-9010-5b61a91e8549.png)
 
-After the node is fully synced, the text will change to "Node is synced", as show below.
+After the node is fully synced, the text will change to "Node is synced", as shown below.
 
-![synced](https://user-images.githubusercontent.com/23208922/71143303-12fc5700-2240-11ea-9ba0-d83db8686df3.png)
+![synced](https://user-images.githubusercontent.com/23208922/71301767-8da4ae00-23c9-11ea-8fc0-a92a9d78b821.png)
 
 # Check wallet balance
 

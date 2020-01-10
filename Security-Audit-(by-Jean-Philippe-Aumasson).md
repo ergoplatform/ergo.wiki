@@ -48,6 +48,7 @@ We reviewed these two aspects, based on the code in the repository [sigmastate-i
 
 ​We mainly sought bugs from the following classes:
 
+
 ​* Unsafe processing of malformed input
 * Unsafe processing of unusually long or short input
 * Behavior when large tree depth or recursion level
@@ -62,6 +63,7 @@ We reviewed these two aspects, based on the code in the repository [sigmastate-i
 The protocol's logic and internals are nonetheless relatively complex, and we believe the highest risk is in the parsing and verification of proofs. To exploit such issues, however, an attacker would have to create a semantically correct script that somehow benefits them, yet that passes verification when it does not ought to.
 
 Regarding software security, Scala eliminates certain classes of bugs, but Scala code may still suffer from bugs due to Scala's specific behavior or to unhandled errors.
+
 
 ​# Wallet
 

@@ -2,6 +2,10 @@
 
 This tutorial explains how to install and run a full Ergo node. It does not cover mining. 
 
+Windows users can also watch the video tutorial. 
+
+[![How to set up and configure a full Ergo node on Windows (video)](https://user-images.githubusercontent.com/23208922/89564982-7670de80-d83b-11ea-874d-bda65a0141ee.png)](https://www.youtube.com/watch?v=fpEDJ1CM6ns "How to configure a full node on Windows (Video tutorial)")
+
 # Node security
 
 There are a few important aspects of node usage that your wallet and money's safety depends on:

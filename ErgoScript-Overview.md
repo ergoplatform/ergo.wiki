@@ -19,7 +19,7 @@ The equivalent of the above program in ErgoScript will be `(condition_1 || condi
 
 ## Key Concepts
 
-1. Since, Ergo is UTXO based, therefore ErgoScript has many UTXO-specific constructs such as `Box`, `INPUTS`, `OUTPUTS`, etc. 
+1. Since Ergo is UTXO based, therefore ErgoScript has many UTXO-specific constructs such as `Box`, `INPUTS`, `OUTPUTS`, etc. 
 A complete list is available [here](https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md).
 
 2. ErgoScript's syntax is a subset of Scala's. However, knowledge of Scala is not necessary to learn ErgoScript because 

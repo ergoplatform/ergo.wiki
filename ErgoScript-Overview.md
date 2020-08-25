@@ -101,7 +101,7 @@ allows anyone to spend the corresponding box provided that the first input and f
 
 The above gave examples of ErgoScript programs that are either spendable by everyone or by no one. These are not very useful.
 
-A more useful types of ErgoScript program is one allows someone to spend the box if they know the private key corresponding 
+A more useful type of ErgoScript program is one allows someone to spend the box if they know the private key corresponding 
 to some given public key. This is analogous to P2PK addresses in Bitcoin. 
 
 ErgoScript provides multiple ways to create such "public-key" script, but the most common one is using the predicate `proveDlog(ecPoint)`, 

@@ -125,7 +125,7 @@ Funds sent to the above address can be spent using the secret above, as can be s
 
 ### Functional Programs
 
-Our next examples demonstrates the functional features of ErgoScript. Suppose we want to allow a box to be spent if all the following 
+Our next examples demonstrate the functional features of ErgoScript. Suppose we want to allow a box to be spent if all the following 
 conditions hold:
 
 1. Spender knows the discrete log of the above EC point `0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352`.

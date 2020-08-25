@@ -76,13 +76,6 @@ There are other context variables such as `OUTPUTS, INPUTS, minerPubKey`. See th
 
 ### Code-blocks
 
-We can also define intermediate variables using the keyword `val`, which defines an immutable object:  
-    
-    val out = OUTPUTS(0)        // define an immutable value and set it to the first output.  
-    out = OUTPUTS(1)            // cannot reassign a val (will give error)
-
-Unlike Scala, ErgoScript does not support `var` keyword, and thus everything is immutable. See below how to use lambda syntax to emulate mutable variables.
-
 Multiple lines must be put inside a code-block enclosed in braces as in:
 
     {
@@ -97,27 +90,36 @@ As in Scala, the last line of a block is the returned value of that block. In th
 The above script, [corresponding to the address](https://wallet.plutomonkey.com/p2s/?source=eyAgCiAgdmFsIG91dCA9IE9VVFBVVFMoMCkKICB2YWwgaW4gPSBJTlBVVFMoMCkKICBpbi52YWx1ZSA9PSBvdXQudmFsdWUKfQ==)  `2EUTBShk4TbLWJNwGpkVYh8dAPqbrfvb3p`, 
 allows anyone to spend the corresponding box provided that the first input and first output of the transaction have the same value. 
 
+Observe that we used the `val` keyword to define intermediate variables. As in Scala, a `val` defines an immutable object. Therefore, the following snippet is invalid:
+
+     ...
+     val out = OUTPUTS(0)        // define an immutable value and set it to the first output.  
+     out = OUTPUTS(1)            // cannot reassign a val (will give error)
+     ...
+
+Unlike Scala, ErgoScript does not support the `var` keyword, and thus everything is immutable. 
+See below how to use lambda syntax to emulate mutable variables.
+
 ### Public-keys
 
-The above gave examples of ErgoScript programs that are either spendable by everyone or by no one. These are not very useful.
+The above ErgoScript programs are either spendable by everyone or by no one, which is not very useful.
 
-A more useful type of ErgoScript program is one allows someone to spend the box if they know the private key corresponding 
-to some given public key. This is analogous to P2PK addresses in Bitcoin. 
+Useful ErgoScript programs are those that allow one to spend the box if they know the private key corresponding 
+to some public key, similar to Bitcoin's P2PK addresses. 
 
-ErgoScript provides multiple ways to create such "public-key" script, but the most common one is using the predicate `proveDlog(ecPoint)`, 
-which requires the spender to supply a proof of knowledge (somewhat like a "signature") of the discrete logarithm 
-corresponding to `ecPoint`, a point on an elliptic curve over a finite field. 
-Ergo uses the same Secp256k1 curve of Bitcoin, so the representation of `ecPoint` is exactly the same, a 33 byte array with the first byte representing the sign (Ergo does not support uncompressed points). 
+ErgoScript provides multiple ways to create such "public-key" scripts, but the most common one uses the predicate `proveDlog(ecPoint)`, 
+which evaluates to true if the spender supplies a valid proof of knowledge of the discrete logarithm corresponding to `ecPoint`, a point on an elliptic curve over a finite field. This is equivalent to a "signature" in Bitcoin. 
+Ergo uses the same [Secp256k1 curve of Bitcoin](https://en.bitcoin.it/wiki/Secp256k1), so the representation of `ecPoint` is exactly the same, a 33 byte array with the first byte representing the sign (Ergo does not support uncompressed points). 
 However, unlike Bitcoin (which uses ECDSA), Ergo uses Schnorr signatures to construct the proofs. 
 
 The following steps illustrate how to create an address encoding the `proveDlog` script. 
 
 1. First obtain the EC point corresponding to the public key. Let us use [the same example of Bitcoin](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
-    1. The hex-encoded secret is `18e14a7b6a307f426a94f8114701e7c8e774e7f9a47e2c2035db29a206321725`.
-    2. The corresponding EC point is `0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352`.
-    3. Convert the hex encoded EC point to `Base64`, which turns out to be `AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS`.
+    1. The hex-encoded BigInteger secret is `18e14a7b6a307f426a94f8114701e7c8e774e7f9a47e2c2035db29a206321725`.
+    2. The corresponding hex-encoded EC point is `0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352`.
+    3. Convert the EC point hex to Base64, which turns out to be `AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS`.
 
-2. Create the corresponding script `proveDlog(decodePoint(fromBase64("AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS")))`
+2. Create the corresponding script `proveDlog(decodePoint(fromBase64("AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS")))`.
 
 3. Compile the script [to get the address](https://wallet.plutomonkey.com/p2s/?source=cHJvdmVEbG9nKGRlY29kZVBvaW50KGZyb21CYXNlNjQoIkFsQ0dPdFpLaDY2S0wrZzhHdkdvUUR5MVAxUGtodGhSSGEyS0JJaCtXeU5TIikpKQ==) `LQ7iQ4egnCPsZZy5QKsXmaypCRuMxPNtdyGE95fYWCLze8C2hMMwDcAgPNeV8s`
 

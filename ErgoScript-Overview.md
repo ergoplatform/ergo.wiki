@@ -24,7 +24,7 @@ A complete list is available [here](https://github.com/ScorexFoundation/sigmasta
 
 2. ErgoScript's syntax is a subset of Scala's. However, knowledge of Scala is not necessary to learn ErgoScript because 
 the amount of Scala needed to write ErgoScript is tiny. That being said, some prior experience in Scala will definitely 
-be useful in picking up ErgoScript and Scala is a [good language to have on your resume anyway](https://insights.dice.com/2020/06/04/24-programming-languages-pay-top-salaries-scala/).  
+be useful in picking up ErgoScript and Scala is a [good language to have on your resume](https://insights.dice.com/2020/06/04/24-programming-languages-pay-top-salaries-scala/) anyway.  
 
 3. Like Scala, ErgoScript supports functional programming, which makes it easier
 to deal with collections using metaphors such as `foreach`, `exists`, `fold`, etc.  
@@ -49,7 +49,7 @@ This corresponds to the [address](https://wallet.plutomonkey.com/p2s/?source=dHJ
 1. Any funds sent to this address can be spent by anyone because the script always evaluates to `true`.
 2. Scripts that always evaluate to `true` (and the corresponding boxes) are called **anyone-can-spend**. 
 
-A slightly more complex "anyone-can-spend" scripts is: 
+A slightly more complex "anyone-can-spend" script is: 
 
     true && (false || true)     // address NwAyzZpF2KcXAGBJvPrAH 
 
@@ -83,10 +83,11 @@ Multiple lines must be put inside a code-block enclosed in braces as in:
        val in = INPUTS(0)
        in.value == out.value
     }  
-    
-As in Scala, the last line of a block is the returned value of that block. In the above example, the value returned is the boolean predicate
+
+Note that arrays in Scala are accessed using round parentheses, not square brackets like in Java or Python. 
+Thus, `OUTPUTS(0)` refers to the first element of the `OUTPUTS` array. As in Scala, the last line of a block is the returned value of that block. In the above example, the value returned is the boolean predicate
 `in.value == out.value`.  
-    
+
 The above script, [corresponding to the address](https://wallet.plutomonkey.com/p2s/?source=eyAgCiAgdmFsIG91dCA9IE9VVFBVVFMoMCkKICB2YWwgaW4gPSBJTlBVVFMoMCkKICBpbi52YWx1ZSA9PSBvdXQudmFsdWUKfQ==)  `2EUTBShk4TbLWJNwGpkVYh8dAPqbrfvb3p`, 
 allows anyone to spend the corresponding box provided that the first input and first output of the transaction have the same value. 
 
@@ -99,6 +100,14 @@ Observe that we used the `val` keyword to define intermediate variables. As in S
 
 Unlike Scala, ErgoScript does not support the `var` keyword, and thus everything is immutable. 
 See below how to use lambda syntax to emulate mutable variables.
+
+Multiple blocks can be joined as in: 
+
+    {
+      INPUTS(0).id == SELF.id
+    } || {
+      INPUTS(0).value == 100000 
+    }  
 
 ### Public-keys
 
@@ -125,7 +134,7 @@ The following steps illustrate how to create an address encoding the `proveDlog`
 
 Funds sent to the above address can be spent using the secret above, as can be seen in the transaction with id [dfca9eaa745c79dafbed43b73379fb0008608119080954c337a4022a2a5070a3](https://explorer.ergoplatform.com/en/transactions/dfca9eaa745c79dafbed43b73379fb0008608119080954c337a4022a2a5070a3). 
 
-### Functional Programs
+### Functional Programming
 
 Our next examples demonstrate the functional features of ErgoScript. Suppose we want to allow a box to be spent if all the following 
 conditions hold:

@@ -20,7 +20,7 @@ The equivalent of the above program in ErgoScript will be `(condition_1 || condi
 ## Key Concepts
 
 1. Since Ergo is UTXO based, therefore ErgoScript has many UTXO-specific constructs such as `Box`, `INPUTS`, `OUTPUTS`, etc. 
-A complete list is available [here](https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md).
+A complete list is available [here](https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md). A `Box` is essentially a UTXO and consists of up to ten registers for storing data. Similar to Bitcoin, a transaction spends one or more existing boxes (denoted using the `INPUTS` array), and creates one or more new boxes (denoted using the `OUTPUTS` array).  
 
 2. ErgoScript's syntax is a subset of Scala's. However, knowledge of Scala is not necessary to learn ErgoScript because 
 the amount of Scala needed to write ErgoScript is tiny. That being said, some prior experience in Scala will definitely 
@@ -30,6 +30,9 @@ be useful in picking up ErgoScript and Scala is a [good language to have on your
 to deal with collections using metaphors such as `foreach`, `exists`, `fold`, etc.  
 
 4. Like ErgoTree, an ErgoScript program consists of a sequence of boolean predicates joined using `&&` and `||`. 
+
+5. ErgoScript provides cryptographic operations via `BigInt` and `GroupElement` (Elliptic curve point) types along with relevant
+operations such as addition, multiplication and exponentiation. Note that unlike Scala, `BigInt` operations in ErgoScript are actually performed modulo `2^256`, and thus, care must be taken about overflow. 
 
 ## ErgoScript Examples
 
@@ -171,4 +174,45 @@ is that the box can only be spent if the sum of all inputs is greater than 1 Erg
 
 This [corresponds to the address](https://wallet.plutomonkey.com/p2s/?source=ICAgIHsKICAgICAgIHZhbCB6ID0gZGVjb2RlUG9pbnQoZnJvbUJhc2U2NCgiQWxDR090WktoNjZLTCtnOEd2R29RRHkxUDFQa2h0aFJIYTJLQkloK1d5TlMiKSkKICAgICAgIGRlZiBzYW1lQXNNZShib3g6Qm94KSA9IGJveC5wcm9wb3NpdGlvbkJ5dGVzID09IFNFTEYucHJvcG9zaXRpb25CeXRlcwogICAgICAgdmFsIHN1bSA9IElOUFVUUy5mb2xkKDBMLCB7IChhY2N1bTpMb25nLCBib3g6IEJveCkgPT4gYWNjdW0gKyBib3gudmFsdWUgfSkgCiAgICAgICAKICAgICAgIHByb3ZlRGxvZyh6KSAmJiBJTlBVVFMuZm9yYWxsKHNhbWVBc01lKSAmJiBzdW0gPiAxMDAwMDAwMDAwICAgICAgIAogICAgfQo=)
 `49AkSSPuVSQHk17C4JLxhqxH7yL5NMWxdEsELp6MNzYeJZvF7iKk3Jgi4fh96o7RJeaU8JSVPvZ5EhCgboQy9d68QreWaYcVxSUcsd8UCamHPsv9kHzqhe4tAM5D7ZmF` 
- 
+
+### Box Structure
+
+Both the `INPUTS` and `OUTPUTS` arrays are a collection of `Box` type, which has the following important fields:
+
+1. The amount (in nanoErgs) contained in the box: `value`
+2. The serialized script as an array of bytes: `propositionBytes`
+3. An array of tokens (optional assets): `tokens`
+4. The registers of a box `R4..R9` used to store arbitrary data
+
+Each element of `tokens` is a pair of type `(tokenId, amount)`, where `tokenId` is an array of 32 bytes and amount is `Long`. 
+An example of using tokens is the script:
+
+    {
+       val out = OUTPUTS(0)
+       val token = out.tokens(0)
+       token._1 == fromBase64("nZdrGUBMAfIO6lmSRJq2zEUKGCOeYOYzAeIqbfYs8sg=")  &&
+       token._2 == 1 
+    }
+
+### Storing Data 
+
+The most common way to store data on the Ergo blockchain is using *registers* at box creation. The other way to store data is using *context variables* at the time a box is spent. However, we will only discuss the former approach here.
+  
+An Ergo box consists of ten registers (`R0..R9`), out of which the first four (`R0..R3`) are reserved by the protocol. The remaining six registers (`R4..R9`) are free for storing data and are empty by default. An empty register cannot be sandwiched between full registers. 
+
+The following snippet shows how to use registers in your code:
+
+    {
+       val r4 = SELF.R4[GroupElement]
+       if (r4.isDefined) {
+          val x = r4.get
+          proveDlog(x) 
+       } else {
+          proveDlog(decodePoint(fromBase64("AlCGOtZKh66KL+g8GvGoQDy1P1PkhthRHa2KBIh+WyNS")))
+       } 
+    }
+     
+The line `SELF.R4[GroupElement]` returns an `Option[GroupElement]` type. The semantics of the `Option` type are exactly
+the [same as in Scala](https://alvinalexander.com/scala/using-scala-option-some-none-idiom-function-java-null/). If the `Option` is defined, i.e., `SELF.R4` indeed contains a `GroupElement` type, then the first branch 
+is executed, otherwise the second branch is executed. 
+

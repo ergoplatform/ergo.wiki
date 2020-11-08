@@ -47,7 +47,7 @@ and handshake body is as follows:
 |*               | Features                       | Serialized features, one after another (specified below) | 
 
 
-| Length         | Field Name                                  | Details                       |                                |
+| Length         | Field Name                                  | Details                       |                                
 | :------------  | :-------------------------------------      | :-----------                  |   
 |2               | Feature body length                         | Length of feature description |
 |1               | State type                                  | State represetnation, 0 = utxo, 1 = digest |
@@ -56,6 +56,7 @@ and handshake body is as follows:
 |(4)             | Nipopow suffix length                       | Suffix length for NiPoPoW bootstrapping |      
 |4               | How many block kept                         | signed 32-bit integer, if -1 then all the blocks are stored |
  
+
 Notes:
 1. For the testnet, magic bytes are [2, 0, 0, 0] (in decimal). For  
 2. For IPv4 or IP6 address bytes, "The result is in network byte order: the highest order byte of the address is in 

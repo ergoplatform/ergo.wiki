@@ -46,11 +46,12 @@ and handshake body is as follows:
 |1               | Number of peer features        | How many features are encoded further | 
 |*               | Features                       | Serialized features, one after another (specified below) | 
 
+
 | Length         | Field Name                                  | Details                       |                                |
 | :------------  | :-------------------------------------      | :-----------                  |   
 |2               | Feature body length                         | Length of feature description |
 |1               | State type                                  | State represetnation, 0 = utxo, 1 = digest |
-|1               | Whether the peer verifying transactions     | 1 = transactions being verified, 0 = not verified |                              |   
+|1               | Whether the peer verifying transactions     | 1 = transactions being verified, 0 = not verified |                               
 |1               | Whether the node bootstrapped via NiPoPoW   | 1 if yes, 0 if no (then following record is missed) |
 |(4)             | Nipopow suffix length                       | Suffix length for NiPoPoW bootstrapping |      
 |4               | How many block kept                         | signed 32-bit integer, if -1 then all the blocks are stored |

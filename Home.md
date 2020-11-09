@@ -38,11 +38,10 @@ is available even before signing. Similar to Bitcoin, Ergo supports chained tran
 An Ergo transaction consists of:
 1. One or more **Input** boxes (source of funds). These boxes must already exist and will be destroyed. The guard script in each of these boxes will be evaluated and must return `true` for the transaction to be considered valid,
 2. One or more **Output** boxes (destination of funds). These boxes will be created.
-3. Zero or more **Data-Inputs** boxes. These are additional boxes whose data can be referenced and used by smart contracts of the inputs.
+3. Zero or more **Data-Inputs** boxes. These are additional boxes whose data can be referenced and used by smart contracts of the inputs. The guard script in these boxes will **not** be evaluated. 
 
-Data-inputs are unique to Ergo and not yet present in other "extended-UTXO" systems. A data-input box can be shared by multiple 
-transactions and only a single reference to the box will be stored in the block. A data-input box also be spent in the same block/transaction
-as long as it existed **before** the transactions were applied. 
+Data-inputs are unique to Ergo and not yet present in other extended-UTXO systems. A data-input box can be shared by multiple 
+transactions and only a single reference to the box will be stored in the block. A data-input box can also be spent in the same transaction as long as it existed **before** the transactions were applied. 
 As an example, the box with id `d2b9b6536287b242f436436ce5a1e4a117d7b4843a13ce3abe3168bff99924a1` was used as both an input and a data-input in [this transaction](https://api.ergoplatform.com/api/v0/transactions/daec90ca59267eb25fc6cd4d898e457960bc1627e2e7453b7697defc816d6039).
 While the use of data-inputs may not be immediately apparent, they play a huge role in making Ergo more friendly to DeFi where we want to refer to a box without needing (or having the ability) to spend it, such as in decentralized order-books (DEX).
 For instance, the above transaction used a "timestamping service" to [timestamp a box](https://www.ergoforum.org/t/a-trustless-timestamping-service-for-boxes/432/9?u=scalahub) that was provided as data-input.
@@ -52,7 +51,7 @@ inputs boxes would enforce that the first input and the second output boxes must
   
 ## Ergo Proof-of-Work (PoW)
 
-Ergo uses **Autolykos** as the underlying PoW algorithm. Autolykis is the first (and currently the only) implementation of a non-outsourceable
+Ergo uses **[Autolykos](https://docs.ergoplatform.com/ErgoPow.pdf)** as the underlying PoW algorithm. Autolykos is the first (and currently the only) implementation of a non-outsourceable
 puzzle. In other words, Ergo's PoW is designed to be "pool-resistant". 
 
 While Ergo's PoW by design is non-outsourceable, the advanced scripting abilities offered by the Ergo scripting language (ErgoScript) allow us to

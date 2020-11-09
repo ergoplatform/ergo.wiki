@@ -5,7 +5,7 @@ Ergo uses standard Elliptic Curve Cryptography and the exact same curve as Bitco
 Unlike Bitcoin and similar to Cardano, Ergo uses the so called "extended-UTXO model", which implies UTXOs with the ability to contain
 arbitrary data and sophisticated scripts. Due to this, Ergo supports advanced financial contracts similar to those in Ethereum's account-based model. 
 
-This document gives a brief overview of Ergo along. For more details, refer to the documents and resources on [Ergo Platform's website](https://ergoplatform.org).
+This document gives a brief overview of Ergo. For more details, refer to the documents and resources on [Ergo Platform's website](https://ergoplatform.org).
 
 ## Box
 A UTXO is a short for *unspent transaction output*. We can also consider *spent* transaction outputs (UTXOs that have been spent).

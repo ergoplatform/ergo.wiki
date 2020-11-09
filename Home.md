@@ -8,14 +8,14 @@ arbitrary data and sophisticated scripts. Due to this, Ergo supports advanced fi
 This document gives a brief overview of Ergo. For more details, refer to the documents and resources on [Ergo Platform's website](https://ergoplatform.org).
 
 ## Box
-A UTXO is a short for *unspent transaction output*. We can also consider *spent* transaction outputs (UTXOs that have been spent).
+A UTXO is short for *unspent transaction output*. We can also consider *spent* transaction outputs (UTXOs that have been spent).
 In Ergo, a transaction output (whether spent or unspent) is called a **box**. 
 
 A box at the minimum has 4 pieces of information. 
 1. The `value` in NanoErgs (1 Erg = 1000000000 NanoErgs).
-2. The guard script (like the `scriptPubKey` of Bitcoin). This is also called the "smart contract".
+2. The guard script (like `scriptPubKey` of Bitcoin). This is also called the "smart contract".
 3. Additional assets (tokens) stored in this box.
-4. Creation info of the box such (txId, the identifier of the transaction that created the box along with an output index). It also contains a "maxCreation" height parameter defined by the box creator (this is *not* the creation height; its use is to easily create "payment-channels").
+4. Creation info of the box (txId, the identifier of the transaction that created the box along with an output index). It also contains a "maxCreation" height parameter defined by the box creator (this is *not* the creation height; its use is to easily create "payment-channels").
 
 These are stored in the first 4 registers (numbered R0-R3) of the box.
 
@@ -30,8 +30,7 @@ The optional registers can contain data of any of the following types:
 A boxId is calculated based on the contents of all the registers. This boxId uniquely defines a box and can be considered equivalent to
 Bitcoin's (txId, vOut) pairs.
 
-Note that Ergo txId depends only on the message and not on signatures (similar to Bitcoin SegWit transactions). Hence, a txId
-is available even before signing. Similar to Bitcoin, Ergo supports chained transactions (i.e., spending of boxes with 0 confirmation). 
+Note that Ergo txId depends only on the message and not on signatures (similar to Bitcoin SegWit transactions). Hence, a txId is available even before signing. Similar to Bitcoin, Ergo supports chained transactions (i.e., spending of boxes with 0 confirmations). 
 
 ## Anatomy of an Ergo transaction
 
@@ -41,10 +40,10 @@ An Ergo transaction consists of:
 3. Zero or more **Data-Inputs** boxes. These are additional boxes whose data can be referenced and used by smart contracts of the inputs. The guard script in these boxes will **not** be evaluated. 
 
 Data-inputs are unique to Ergo and not yet present in other extended-UTXO systems. A data-input box can be shared by multiple 
-transactions and only a single reference to the box will be stored in the block. A data-input box can also be spent in the same transaction as long as it existed **before** the transactions were applied. 
+transactions and only a single reference to the box will be stored in the block. A data-input box can also be spent in the same transaction as long as it existed **before** the transaction was applied. 
 As an example, the box with id `d2b9b6536287b242f436436ce5a1e4a117d7b4843a13ce3abe3168bff99924a1` was used as both an input and a data-input in [this transaction](https://api.ergoplatform.com/api/v0/transactions/daec90ca59267eb25fc6cd4d898e457960bc1627e2e7453b7697defc816d6039).
-While the use of data-inputs may not be immediately apparent, they play a huge role in making Ergo more friendly to DeFi where we want to refer to a box without needing (or having the ability) to spend it, such as in decentralized order-books (DEX).
-For instance, the above transaction used a "timestamping service" to [timestamp a box](https://www.ergoforum.org/t/a-trustless-timestamping-service-for-boxes/432/9?u=scalahub) that was provided as data-input.
+While the use of data-inputs may not be immediately apparent, they play a major role in making Ergo more friendly to DeFi applications where we want to refer to a box without needing (or having the ability) to spend it, such as in decentralized order-books (DEX).
+For instance, the above transaction used a "timestamping service" to [timestamp a box](https://www.ergoforum.org/t/a-trustless-timestamping-service-for-boxes/432/9?u=scalahub) that was provided as a data-input.
 
 A script in Ergo can refer to other boxes in the transaction. For instance, the code snippet `INPUTS(0).value > 10000 && OUTPUTS(1).value > 20000` in any of the 
 inputs boxes would enforce that the first input and the second output boxes must have value greater than 10000 and 20000 respectively.
@@ -62,7 +61,7 @@ if and when a hard-fork happens (see [this forum post](https://www.ergoforum.org
 ## Storage Rent
 
 Another unique feature of Ergo is the concept of *storage-rent*, which is the ability of miners to take out a small amount of Ergs from boxes that 
-have remained unspent for four or more years (i.e., the box is spent and a new box is created with the lower value).
+have remained unspent for four or more years (the box is spent and a new box is created with the lower value).
 This allows Ergo to avoid long-term bloat of the UTXO set.
 
 ## ErgoScript

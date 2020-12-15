@@ -47,8 +47,10 @@ and handshake body is as follows:
 |*               | Features                       | Serialized features, one after another (specified below) | 
 
 
+For client capabilities (Mode feature):
 | Length         | Field Name                                  | Details                       |                                
-| :------------  | :-------------------------------------      | :-----------                  |   
+| :------------  | :-------------------------------------      | :-----------                  |  
+|1               | Feature id                                  | for mode feature = 16         |    
 |2               | Feature body length                         | Length of feature description |
 |1               | State type                                  | State represetnation, 0 = utxo, 1 = digest |
 |1               | Whether the peer verifying transactions     | 1 = transactions being verified, 0 = not verified |                               
@@ -58,7 +60,7 @@ and handshake body is as follows:
  
 
 Notes:
-1. For the testnet, magic bytes are [2, 0, 0, 0] (in decimal). For  
+1. For the testnet, magic bytes are [2, 0, 0, 0] (in decimal). For mainnet, [1, 0, 2, 4] (in decimal).   
 2. For IPv4 or IP6 address bytes, "The result is in network byte order: the highest order byte of the address is in 
 "getAddress()[0]". Please check Inet4Address.getAddress() or Inet4Address.getAddress() in Java's JDK for details.
 

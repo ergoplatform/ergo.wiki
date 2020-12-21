@@ -13,23 +13,11 @@ Every peer can have one or more peer features. A peer feature describes some pro
  new ones, and if another peer is not recognizing it, the feature will be skipped. Feature format is arbitrary. Any 
  number of features can be added to the handshake, only handshake message has size limit (8 KB).
  
-Currently the only feature the reference client supports is about operating mode. 
-
+The only feature the reference client supported before 3.3.7 is "mode feature" (describing operating regime of the peer). 
+Since 3.3.7, a new feature describing network magic and (pseudorandom) session id added 
 
 Handshake Format
 ----------------
-
-Length is in bytes:
-
-| Length         | Field Name                     | Details                                                        |  
-| :------------  | :----------------------------  | :-----------                                                   |
-|4               | Magic bytes                    | Network-specific magic bytes, see Note 1.                      |              
-|1               | Message code                   | 75 (in decimal)                                                |
-|4               | Handshake body length          | Length of handshake body (specified below), as signed 32-bit integer  |                                        
-|*               | Handshake body                 | Handshake body (specified below)                                                               |
-|4               | Handshake body checksum        | First four bytes of blake2b(handshake body)                    |
-
-and handshake body is as follows:
 
 | Length         | Field Name                     | Details                                                      |
 | :------------  | :----------------------------  | :-----------                                                 |
@@ -47,6 +35,7 @@ and handshake body is as follows:
 |*               | Features                       | Serialized features, one after another (specified below) | 
 
 
+
 For client capabilities (Mode feature):
 | Length         | Field Name                                  | Details                       |                                
 | :------------  | :-------------------------------------      | :-----------                  |  
@@ -58,12 +47,21 @@ For client capabilities (Mode feature):
 |(4)             | Nipopow suffix length                       | Suffix length for NiPoPoW bootstrapping |      
 |4               | How many block kept                         | signed 32-bit integer, if -1 then all the blocks are stored |
  
+For session peer feature introduced in 3.3.7:
+
+| Length         | Field Name                                  | Details                       |                                
+| :------------  | :-------------------------------------      | :-----------                  |  
+|1               | Feature id                                  | for session feature = 3         |    
+|2               | Feature body length                         | Length of feature description |
+|4               | Network magic                               | Network magic bytes, see notes |
+|8               | Session id                                  | 64 bits long random session id |
+
 
 Notes:
 1. For the testnet, magic bytes are [2, 0, 0, 0] (in decimal). For mainnet, [1, 0, 2, 4] (in decimal).   
 2. For IPv4 or IP6 address bytes, "The result is in network byte order: the highest order byte of the address is in 
 "getAddress()[0]". Please check Inet4Address.getAddress() or Inet4Address.getAddress() in Java's JDK for details.
-
+3. For reference client, session id is currently used only to avoid connections to self
 
 Handshake Procedure
 -------------------

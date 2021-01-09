@@ -30,14 +30,11 @@ Denote by **ergo_folder** the folder where the jar is kept.
 Create a configuration file `ergo.conf` with the following text in **ergo_folder**. 
 
 	ergo {
-	  directory = ${ergo.directory}"/.ergo"
 	  node {
 	    mining = false
 	  }
-	  wallet.secretStorage.secretDir = ${ergo.directory}"/wallet/keystore"
 	}
 
-The parameter `${ergo.directory}` points to the directory where the jar will be run from. 
 Open a command prompt and `cd` to **ergo_folder**. Then issue the following command to run the node for the first time:
 
      java -jar ergo-<release>.jar --mainnet -c ergo.conf
@@ -64,11 +61,9 @@ Copy the response containing the hash for use in the next step (see below image)
 Edit the config file `ergo.conf` and paste the hash copied in the previous step. The file should look as follows:
 
 	ergo {
-	  directory = ${ergo.directory}"/.ergo"
 	  node {
 	    mining = false
 	  }
-	  wallet.secretStorage.secretDir = ${ergo.directory}"/wallet/keystore"
 	}
 	
 	scorex {

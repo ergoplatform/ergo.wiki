@@ -40,8 +40,8 @@ For client capabilities (Mode feature):
 | Length         | Field Name                                  | Details                       |                                
 | :------------  | :-------------------------------------      | :-----------                  |  
 |1               | Feature id                                  | for mode feature = 16         |    
-|2               | Feature body length                         | Length of feature description |
-|1               | State type                                  | State represetnation, 0 = utxo, 1 = digest |
+|1-2               | Feature body length                         | Length of feature description (VLQ-encoded, up to 2 bytes)|
+|1               | State type                                  | State representation, 0 = utxo, 1 = digest |
 |1               | Whether the peer verifying transactions     | 1 = transactions being verified, 0 = not verified |                               
 |1               | Whether the node bootstrapped via NiPoPoW   | 1 if yes, 0 if no (then following field is missed) |
 |(4)             | Nipopow suffix length                       | Suffix length for NiPoPoW bootstrapping |      

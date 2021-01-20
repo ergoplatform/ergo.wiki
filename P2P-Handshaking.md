@@ -45,7 +45,7 @@ For client capabilities (Mode feature):
 |1               | Whether the peer verifying transactions     | 1 = transactions being verified, 0 = not verified |                               
 |1               | Whether the node bootstrapped via NiPoPoW   | 1 if yes, 0 if no (then following field is missed) |
 |(4)             | Nipopow suffix length                       | Suffix length for NiPoPoW bootstrapping |      
-|4               | How many block kept                         | signed 32-bit integer, if -1 then all the blocks are stored |
+|1-4               | How many block kept                         | signed integer (ZigZag then VLQ encoded), if -1 then all the blocks are stored |
  
 For session peer feature introduced in 3.3.7:
 

@@ -21,17 +21,17 @@ Handshake Format
 
 | Length         | Field Name                     | Details                                                      |
 | :------------  | :----------------------------  | :-----------                                                 |
-|8               | Time                           | Reported handshake time (signed but positive-only 64-bit integer)              |
-|1               | Agent name length              | Length of agent name string |
+|6-8             | Time                           | Reported handshake time (VLQ-encoded, 6 bytes now, 8 bytes max)              |
+|1               | Agent name length              | Length of agent name string (unsigned byte) |
 |0-255           | Agent name                     | Agent name (e.g. "Cypra wallet") in UTF-8 encoding, 255 bytes max |
 |3               | Network protocol version       | Protocol version (e.g. [0, 1, 1]  |
 |1               | Peer name length               | Length of peer name string       |      
 |0-255           | Peer name                      | Peer name (e.g. "kushti's node") in UTF-8 encoding, 255 bytes max
-|1               | Public node flag               | Flag indicating whether the node has a public address |
+|1               | Public node flag               | Flag indicating whether the node has a public address (0 or 1) |
 |(1)             | Public address length          | Length of public address |
 |(*)             | Public address                 | Public IP address bytes, IPv4 of IPv6, 4 or 6 bytes, see Note 2 |
 |(4)             | Public address port            | Public address port | 
-|1               | Number of peer features        | How many features are encoded further | 
+|1               | Number of peer features        | How many features are encoded further (unsigned byte) | 
 |*               | Features                       | Serialized features, one after another (specified below) | 
 
 
@@ -43,7 +43,7 @@ For client capabilities (Mode feature):
 |2               | Feature body length                         | Length of feature description |
 |1               | State type                                  | State represetnation, 0 = utxo, 1 = digest |
 |1               | Whether the peer verifying transactions     | 1 = transactions being verified, 0 = not verified |                               
-|1               | Whether the node bootstrapped via NiPoPoW   | 1 if yes, 0 if no (then following record is missed) |
+|1               | Whether the node bootstrapped via NiPoPoW   | 1 if yes, 0 if no (then following field is missed) |
 |(4)             | Nipopow suffix length                       | Suffix length for NiPoPoW bootstrapping |      
 |4               | How many block kept                         | signed 32-bit integer, if -1 then all the blocks are stored |
  

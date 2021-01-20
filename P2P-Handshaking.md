@@ -52,7 +52,7 @@ For session peer feature introduced in 3.3.7:
 | Length         | Field Name                                  | Details                       |                                
 | :------------  | :-------------------------------------      | :-----------                  |  
 |1               | Feature id                                  | for session feature = 3         |    
-|2               | Feature body length                         | Length of feature description |
+|1-2               | Feature body length                         | Length of feature description (VLQ-encoded, up to 2 bytes) |
 |4               | Network magic                               | Network magic bytes, see notes |
 |8               | Session id                                  | 64 bits long random session id |
 

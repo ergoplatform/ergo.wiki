@@ -1,3 +1,8 @@
+Handshake
+---------
+
+First of all, nodes are doing handshaking by sending each other handshake messages. Handshaking details are provided in [dedicated P2P Handshaking doc](https://github.com/ergoplatform/ergo/wiki/P2P-Handshaking)
+
 Handshake format
 ----------------
 

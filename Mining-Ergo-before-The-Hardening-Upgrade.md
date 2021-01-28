@@ -2,7 +2,7 @@
 
 Ergo will have a hardening protocol upgrade on block #417,792. This upgrade introduces breaking changes where **Non-Outsourceability will be switched off**. After this hardfork, the new PoW (called Autolykos v2.0) will support traditional mining pools.
 
-The following instructions will no longer be valid and will be updated accordingly. You can find out how to mine Ergo after the fork at [Mining Ergo after Hardening Upgrade](https://github.com/ergoplatform/ergo/wiki/Mining-Ergo-after-Hardening-Upgrade).
+The following instructions will no longer be valid and will be updated accordingly. You can find out how to mine Ergo after the fork at [Mining Ergo after Hardening Upgrade](https://github.com/ergoplatform/ergo/wiki/Mining-Ergo-after-The-Hardening-Upgrade).
 
 More details [here](https://github.com/ergoplatform/ergo/releases/tag/v4.0.1) and [here](https://github.com/ergoplatform/ergo/releases/tag/v4.0.0).
 

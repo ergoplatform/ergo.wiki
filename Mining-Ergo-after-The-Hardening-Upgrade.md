@@ -1,4 +1,4 @@
-(this guide done by MHS)
+(this guide done by **MHS**)
 
 # Mining Ergo after Hardening Upgrade 
 

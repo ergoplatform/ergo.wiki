@@ -2,7 +2,7 @@
 
 Ergo will have a hardening protocol upgrade on block #417,792. This upgrade introduces breaking changes where **Non-Outsourceability will be switched off**. After this hardfork, the new PoW (called Autolykos v2.0) will support traditional mining pools.
 
-The following instructions will no longer be valid and will be updated accordingly.
+The following instructions will no longer be valid and will be updated accordingly. You can find out how to mine Ergo after the fork at [Mining Ergo after Hardening Upgrade](https://github.com/ergoplatform/ergo/wiki/Mining-Ergo-after-Hardening-Upgrade).
 
 More details [here](https://github.com/ergoplatform/ergo/releases/tag/v4.0.1) and [here](https://github.com/ergoplatform/ergo/releases/tag/v4.0.0).
 
@@ -60,4 +60,3 @@ where:
 Run your miner using the command `./auto.out config.json` (for Linux) or `miner.exe config.json` (for Windows) and enjoy receiving block rewards!
 
 Once you have received any mining rewards, you can view the balance as described [here](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#check-wallet-balance) and then withdraw the funds as described [here](https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node#sending-funds).
-

@@ -1,5 +1,7 @@
 (this guide done by **MHS**)
 
+(this guide done by **MHS**)
+
 # Mining Ergo after Hardening Upgrade 
 
 Ergo will have a hardening protocol upgrade on block #417,792. This upgrade introduces breaking changes where **Non-Outsourceability will be switched off**. After this hardfork, the new PoW (called Autolykos v2.0) will support traditional mining pools. This article will help you start mining Ergo using a GPU. 
@@ -32,38 +34,24 @@ Find a mining pool that supports Ergo mining. Here is a list of pools providing 
 - [herominers](https://ergo.herominers.com/)
 - [woolypooly](https://woolypooly.com/)
 
-Some pool's instructions may vary but the common setting is as follows:
+Some pool's instructions may vary but the common setting is as follows.
 
-## Setup Proxy
-You need to run a Stratum Proxy
+# Quick Pooled Mining Start
+1. Download the [AMD Miner](https://github.com/mhssamadani/Autolykos2_AMD_Miner/releases) or [NVIDIA Miner](https://github.com/mhssamadani/Autolykos2_NV_Miner/releases) for desired OS.
 
-- Download and install the [ErgoStratumProxy](https://github.com/mhssamadani/ErgoStratumProxy)
-- Edit client.js file with your pool's address
-```
-    server: "ergo.herominers.com", // update this with your pool address
-    port: 10250, // update this with your pool port
-    worker: "KorkyMonster.testing", // set your worker's name
-    password: "x",
-```
-Note that worker name is your Erg address in most pools, and password is not required.
-- Run the proxy
-```
-node client.js
-```
-By default, the proxy will be run on `http://127.0.0.1:3000`.
+2. Run the [ErgoStratumProxy](https://github.com/mhssamadani/ErgoStratumProxy/releases) executable (Bundled with the miner release)
+    - In Windows PowerShell:
+    ```
+    .\ErgoStratumProxy.exe -s <POOL_ADDRESS> -p <POOL_PORT> -u <WORKER_NAME>
+    ```
+    - In linux:
+    ```
+    ./ErgoStratumProxy_Linux -s <POOL_ADDRESS> -p <POOL_PORT> -u <WORKER_NAME>
+    ```
 
-## Run Miner
-- Download the desired miner:
-* [Nvidia Miner](https://github.com/mhssamadani/Autolykos2_NV_Miner/releases)
-* [AMD Miner](https://github.com/mhssamadani/Autolykos2_AMD_Miner/releases)
-- Create a `config.json` in the same folder of miner's executable.
-- Edit `config.json` to have miner to listen to proxy's url:
-```
-{ 
-    "node": "http://127.0.0.1:3000"
-}
-```
-- Run the miner.
+3. Run the miner 
+
+    - If neccessary, edit `config.json`; set node address to the proxy's address (by default this address is: ```{"node":"http://127.0.0.1:3000"}```)
 
 
 

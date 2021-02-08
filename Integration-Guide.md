@@ -81,6 +81,7 @@ scorex {
  network {
     bindAddress = "0.0.0.0:9020"
     nodeName = "ergo-testnet-4.0.4"
+    knownPeers = []
   }
 
  restApi {
@@ -91,6 +92,6 @@ scorex {
 }
 ```
 
-and then the node will 
+and then the node will CPU-mine its own chain. 
 
-Any suggestions for improvements are welcomed! Please send them to team@ergoplatform.org or #development channel in Discord 
+Any suggestions for improvements are welcomed! Please send them to team@ergoplatform.org or #development channel in Discord https://discord.gg/kj7s7nb

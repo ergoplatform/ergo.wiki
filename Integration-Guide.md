@@ -20,12 +20,19 @@ Node wallet has UI available @ 127.0.0.1:9053/panel by default on the mainnet (1
 * */wallet/lock* to lock the wallet
 * */wallet/payment/send* to send a simple payment
 * */wallet/status* to get wallet status
-* 
+* */wallet/deriveNextKey* to derive a new key according to EIP-3 (BIP 44 implementation for Ergo)
+* */wallet/balances* to get wallet balance (for all the addresses) 
+* */wallet/transactions* to get wallet transactions (for all the addresses) 
 
- 
+Doing an external wallet
+========================
+
+ergo-wallet
+----------- 
 
 Offline Signing
 ---------------
+
 
 
 
@@ -38,3 +45,7 @@ Composing transaction outside the node
 Address generation
 --------------------------
 
+
+
+
+Any suggestions for improvements are welcomed! Please send them to team@ergoplatform.org or #development channel in Discord 

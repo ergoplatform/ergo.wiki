@@ -27,6 +27,16 @@ Node wallet has UI available @ 127.0.0.1:9053/panel by default on the mainnet (1
 Doing an external wallet
 ========================
 
+If you are going to do wallet logic externally, you can do it with a library and also the block explorer. **Please note, you need to consider mempool transactions to avoid double-spending generation**.
+
+Available libraries are:
+
+* *ergo-wallet* made in Java
+* *ergo-lib* in Rust
+* *ergo-ts* in TypeScript
+* [*ergo-golang*](https://github.com/azhiganov/ergo-golang) in Go
+
+
 ergo-wallet
 ----------- 
 

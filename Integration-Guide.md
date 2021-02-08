@@ -31,10 +31,10 @@ If you are going to do wallet logic externally, you can do it with a library and
 
 Available libraries are:
 
-* *ergo-wallet* made in Java
-* *ergo-lib* in Rust
-* *ergo-ts* in TypeScript
-* [*ergo-golang*](https://github.com/azhiganov/ergo-golang) in Go
+* [*ergo-wallet*](https://mvnrepository.com/artifact/org.ergoplatform/ergo-wallet) made in Java (sources are in [Ergo node repository](https://github.com/ergoplatform/ergo/tree/master/ergo-wallet))
+* [*sigma-rust*](https://github.com/ergoplatform/sigma-rust/) in Rust
+* [*ergo-ts*](https://github.com/coinbarn/ergo-ts) in TypeScript
+* [*ergo-golang*](https://github.com/azhiganov/ergo-golang) in Go (still raw)
 
 
 ergo-wallet

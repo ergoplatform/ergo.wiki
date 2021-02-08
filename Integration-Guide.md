@@ -37,8 +37,7 @@ Available libraries are:
 * [*ergo-golang*](https://github.com/azhiganov/ergo-golang) in Go (still raw)
 
 
-ergo-wallet
------------ 
+Examples below are made with *ergo-wallet* and Java language. 
 
 Offline Signing
 ---------------

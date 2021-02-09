@@ -34,17 +34,22 @@ If you are going to do wallet logic externally, you can do it with a library and
 Available libraries are:
 
 * [*ergo-wallet*](https://mvnrepository.com/artifact/org.ergoplatform/ergo-wallet) made in Java (sources are in [Ergo node repository](https://github.com/ergoplatform/ergo/tree/master/ergo-wallet))
-* [*sigma-rust*](https://github.com/ergoplatform/sigma-rust/) in Rust
+* [*sigma-rust*](https://github.com/ergoplatform/sigma-rust/) in Rust with WASM bindings for JavaScript/TypeScript
 * [*ergo-ts*](https://github.com/coinbarn/ergo-ts) in TypeScript
 * [*ergo-golang*](https://github.com/azhiganov/ergo-golang) in Go (still raw)
 
-
-Examples below are made with *ergo-wallet* and Java language. 
 
 Offline Signing
 ---------------
 Transaction assembly and offline signing demo using ergo-wallet and Java is provided in https://gist.github.com/kushti/c040f244865a451b94df01032c7a3456 
 
+Transaction assembly and signing in Rust
+https://github.com/ergoplatform/sigma-rust/blob/d70bea875792c4e383bfdd71754338695bdb37f8/ergo-lib/src/wallet/tx_builder.rs#L552-L592
+
+https://github.com/ergoplatform/sigma-rust/blob/d70bea875792c4e383bfdd71754338695bdb37f8/ergo-lib/src/wallet/signing.rs#L133-L161
+
+Transaction assembly and signing in JavaScript
+https://github.com/ergoplatform/sigma-rust/blob/d70bea875792c4e383bfdd71754338695bdb37f8/bindings/ergo-lib-wasm/tests/test_transaction.js#L9-L69
 
 Composing transaction outside the node
 --------------------------------------

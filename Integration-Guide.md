@@ -58,6 +58,18 @@ To get unspent UTXOs for some address, please use transactions/boxes/byAddress/u
 
 You need to exclude UTXOs spent in the mempool! Use /transactions/unconfirmed/byAddress Explorer API method for that: https://api.ergoplatform.com/transactions/unconfirmed/byAddress/9gAE5e454UT5s3NB1625u1LynQYPS2XzzBEK4xumvSZdqnXT35M
 
+Broadcasting transaction
+------------------------
+
+To broadcast a transaction made outside the node, the easiest way is to serialize it into JSON, in Java it could be like:
+
+```
+   Json json = JsonCodecsWrapper.ergoLikeTransactionEncoder().apply(tx);
+   System.out.println(json.toString());
+```
+
+and then send this json via POST request to the public explorer *https://api.ergoplatform.com/api/v0/transactions/send*, your private explorer or a node with open API (POST to http://{node_ip}:9053/transactions )
+
 Address generation
 ------------------
 

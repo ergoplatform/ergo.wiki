@@ -8,6 +8,7 @@ java -jar -Xmx3G ergo-4.0.12.jar --testnet -c testnet.conf
 ```
 where minimal testnet.conf would be:
 
+```
 ergo {
   networkType = "testnet"
 }
@@ -18,7 +19,7 @@ scorex {
     apiKeyHash = "324dcf027dd4a30a932c441f365a25e86b173defa4b8e58948253471b81b72cf"
   }
 }
-
+```
 
 Testnet Faucet
 ==============

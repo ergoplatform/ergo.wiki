@@ -50,13 +50,7 @@ inputs boxes would enforce that the first input and the second output boxes must
   
 ## Ergo Proof-of-Work (PoW)
 
-Ergo uses **[Autolykos](https://docs.ergoplatform.com/ErgoPow.pdf)** as the underlying PoW algorithm. Autolykos is the first (and currently the only) implementation of a non-outsourceable
-puzzle. In other words, Ergo's PoW is designed to be "pool-resistant". 
-
-While Ergo's PoW by design is non-outsourceable, the advanced scripting abilities offered by the Ergo scripting language (ErgoScript) allow us to
-bypass this by having miners keep collateral equivalent to block rewards. 
-ErgoPool, the first pool with this feature is currently under development. Additionally, there is discussion to remove non-outsourceability 
-if and when a hard-fork happens (see [this forum post](https://www.ergoforum.org/t/voting-proposal-remove-or-improve-pool-resistance/192)).
+Ergo uses **[Autolykos](https://docs.ergoplatform.com/ErgoPow.pdf)** as the underlying PoW algorithm. Autolykos v2 (current version of PoW) is memory-hard ASIC-resistant PoW algorithm oriented towards GPUs. 
 
 ## Storage Rent
 

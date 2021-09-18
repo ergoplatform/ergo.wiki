@@ -31,6 +31,13 @@ Note that some pools allow users to solo mine with them. In this case, the steps
 Find a mining pool that supports Ergo mining. Here is a list of pools providing Ergo mining (not limited to):
 - [herominers](https://ergo.herominers.com/)
 - [woolypooly](https://woolypooly.com/)
+- [2miners](https://erg.2miners.com/)
+- [Enigma Pool](https://enigmapool.com)
+- [LeafPool](https://ergo.leafpool.com/)
+- [Pool Moscow](https://ergo.pool-moscow.ru)
+- [FairHash](https://ergo.fairhash.org/)
+
+You can find more on [Mining Pool Stats](https://miningpoolstats.stream/ergo)
 
 Some pool's instructions may vary but the common setting is as follows.
 

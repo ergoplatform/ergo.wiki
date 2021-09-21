@@ -30,5 +30,3 @@ server {
     access_log /var/log/nginx/ergo.access.log combined;
     error_log /var/log/nginx/ergo.error.log;
 }
-
-Perhaps this could be added to the wiki?

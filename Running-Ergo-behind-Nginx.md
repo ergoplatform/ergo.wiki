@@ -11,22 +11,22 @@ In Ergo's application.conf file:
 
 In NGINX's config for the Ergo Node Interface
 
-server {
-    listen 443 http2 ssl;
-    listen [::]:443 http2 ssl;
-    server_name ergo.example.com;
+    server {
+        listen 443 http2 ssl;
+        listen [::]:443 http2 ssl;
+        server_name ergo.example.com;
 
-    ## Here is the bug fixing line
-    underscores_in_headers on;
+        ## Here is the bug fixing line
+        underscores_in_headers on;
 
-    ## SSL settings
-    ssl_certificate /etc/letsencrypt/live/ergo.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/ergo.example.com/privkey.pem;
+        ## SSL settings
+        ssl_certificate /etc/letsencrypt/live/ergo.example.com/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/ergo.example.com/privkey.pem;
 
-    location / {
+        location / {
          proxy_pass http://127.0.0.3:9053/;
-    }
+        }
 
-    access_log /var/log/nginx/ergo.access.log combined;
-    error_log /var/log/nginx/ergo.error.log;
-}
+        access_log /var/log/nginx/ergo.access.log combined;
+        error_log /var/log/nginx/ergo.error.log;
+    }

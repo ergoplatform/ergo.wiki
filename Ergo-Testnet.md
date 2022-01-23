@@ -24,4 +24,4 @@ scorex {
 Testnet Faucet
 ==============
 
-You can  get 60 testERG by sending a request to https://faucet.ergopool.io/payment/address/TESTNET_WALLET_ADDRESS  (with your address replacing TESTNET_WALLET_ADDRESS)
+You can  get test ERG from https://testnet.ergofaucet.org/ 

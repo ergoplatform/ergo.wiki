@@ -14,7 +14,7 @@ There are a few important aspects of node usage that your wallet and money's saf
 * Access to the Ergo REST API must be restricted to known hosts. In particular, the API must not be accessible from the Internet.
 
 # Prerequisites
-To run an Ergo node you need a **JDK/JRE version >= 9** installed on your system. We recommend either version 9 or 11. One way to do this is to install [Oracle Java SE](https://www.oracle.com/technetwork/java/javase/overview/index.html).
+To run an Ergo node you need a **JDK/JRE version >= 9** installed on your system. We strongly **recommend either version 9 or 11**. One way to do this is to install [Oracle Java SE](https://www.oracle.com/technetwork/java/javase/overview/index.html).
 
 **Note that Oracle JDK/JRE <= 8 is no longer supported**. 
 

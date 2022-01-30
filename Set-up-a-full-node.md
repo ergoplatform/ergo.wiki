@@ -37,7 +37,7 @@ Create a configuration file `ergo.conf` with the following text in **ergo_folder
 
 Open a command prompt and `cd` to **ergo_folder**. Then issue the following command to run the node for the first time:
 
-     java -jar ergo-<release>.jar --mainnet -c ergo.conf
+     java -Xmx1g -jar ergo-<release>.jar --mainnet -c ergo.conf
 
 The node will start syncing immediately after this. Wait for a few minutes for the API to start and go to the next step.
 

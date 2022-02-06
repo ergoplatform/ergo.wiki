@@ -36,9 +36,10 @@ Create a configuration file `ergo.conf` with the following text in **ergo_folder
 	}
 
 Open a command prompt and `cd` to **ergo_folder**. Then issue the following command to run the node for the first time:
-
-     java -Xmx1g -jar ergo-<release>.jar --mainnet -c ergo.conf
-
+```
+     java -Xmx4g -jar ergo-<release>.jar --mainnet -c ergo.conf
+```
+It is better to use more memory on heap`-Xmx4g` for initial syncing. `-Xmx1g` should be enough when node is full synced.
 The node will start syncing immediately after this. Wait for a few minutes for the API to start and go to the next step.
 
 **Note:** You can use any name for the file instead of `ergo.conf`. All configuration parameters are to be passed through this file and you only need to rewrite parameters that you want to change from the default values. The above config file actually has the default values. 

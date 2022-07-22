@@ -36,6 +36,7 @@ Find a mining pool that supports Ergo mining. Here is a list of pools providing 
 - [LeafPool](https://ergo.leafpool.com/)
 - [Pool Moscow](https://ergo.pool-moscow.ru)
 - [FairHash](https://ergo.fairhash.org/)
+- [Ergominers](https://www.ergominers.com/)
 
 You can find more on [Mining Pool Stats](https://miningpoolstats.stream/ergo)
 
